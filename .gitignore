@@ -1,0 +1,52 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies
+node_modules/
+dist/
+build/
+.vite/
+
+# Machine learning model files
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+
+# Local database files and backups
+*.db
+*.sqlite3
+*.dump
+*.backup
+
+# Logs
+*.log
+logs/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Private user recordings
+recordings/
