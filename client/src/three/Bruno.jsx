@@ -16,6 +16,8 @@ const CARE_TARGETS = {
 };
 
 function Bruno({
+  petName = "Bruno",
+  petGender = "female",
   onPettingChange,
   onPetInteraction,
   trainingAction = null,
@@ -26,6 +28,14 @@ function Bruno({
   walkController = null,
 }) {
   const neighborhoodMode = environment === "neighborhood" && walkController !== null;
+  const displayMessage = (message = "") => {
+  const isMale = petGender?.toLowerCase() === "male";
+
+  return message
+    .replace(/\bher\b/g, isMale ? "his" : "her")
+    .replace(/\bGood girl\b/g, isMale ? "Good boy" : "Good girl")
+    .replace(/\bBruno\b/g, () => petName);
+};
   const rootRef = useRef();
   const modelRef = useRef();
   const bodyRef = useRef();
@@ -1426,7 +1436,7 @@ function Bruno({
                   fontSize: "13px",
                 }}
               >
-                {careState.message}
+                {displayMessage(careState.message)}
               </div>
 
               {/* Activity progress bar */}
@@ -1501,7 +1511,7 @@ function Bruno({
               </div>
 
               <div style={{ fontSize: "12px" }}>
-                {reaction.message}
+                {displayMessage(reaction.message)}
               </div>
             </div>
           </Html>

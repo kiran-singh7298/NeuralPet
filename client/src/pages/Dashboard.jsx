@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { PawPrint, LogOut, RefreshCw, Coins, ShoppingBag } from "lucide-react";
 
 import PetScene from "../three/PetScene";
@@ -467,7 +467,7 @@ useEffect(() => {
       <div id="pet-world" className="pet-workspace-toolbar">
 
         <div className="pet-workspace-heading">
-          <span className="workspace-paw">ðŸ¾</span>
+          <span className="workspace-paw">🐾</span>
 
           <div>
             <h2>{pet.pet_name}'s Little World</h2>
@@ -483,8 +483,8 @@ useEffect(() => {
           aria-controls="training-academy"
         >
           {showTraining
-            ? "âœ• Close Training"
-            : "ðŸŽ“ Open Training"}
+            ? "✕ Close Training"
+            : "🎓 Open Training"}
         </button>
 
       </div>
@@ -513,7 +513,7 @@ useEffect(() => {
           />
 
           <p className="pet-scene-instructions">
-            ðŸ¾ Drag to rotate â€¢ Scroll to zoom â€¢ Touch to pet
+           🐾 Drag to rotate • Scroll to zoom • Touch to pet
           </p>
 
         </div>

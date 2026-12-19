@@ -82,7 +82,11 @@ function StatCard({ icon, label, value }) {
   );
 }
 
-function WalkDashboard({ controller }) {
+function WalkDashboard({ controller, petName = "Bruno", petGender = "female" }) {
+  const isMale = petGender?.toLowerCase() === "male";
+  const displayMessage = (message = "") => String(message ?? "")
+    .replace(/\bher\b/g, isMale ? "his" : "her")
+    .replace(/\bBruno\b/g, () => petName);
   const [running, setRunning] = useState(false);
 
   const {
@@ -162,7 +166,7 @@ function WalkDashboard({ controller }) {
       {/* Walking overview */}
       <section style={panelStyle}>
         <h2 style={{ marginBottom: "8px" }}>
-          🐾 Walking with Bruno
+          🐾 Walking with {petName}
         </h2>
 
         <p
@@ -286,8 +290,7 @@ function WalkDashboard({ controller }) {
             color: "#827367",
           }}
         >
-          {leashStatus?.message ||
-            "Bruno is walking comfortably."}
+          {displayMessage(leashStatus?.message || "Bruno is walking comfortably.")}
         </p>
       </section>
 
@@ -460,7 +463,7 @@ function WalkDashboard({ controller }) {
             onClick={() => startSniffing()}
           >
             <Search size={19} />
-            Let Bruno Sniff
+            Let {petName} Sniff
           </button>
 
           <button
@@ -507,12 +510,12 @@ function WalkDashboard({ controller }) {
               borderRadius: "10px",
             }}
           >
-            📍 Nearby: {nearbyLocation.name}
+            📍 Nearby: {displayMessage(nearbyLocation.name)}
           </div>
         )}
       </section>
 
-      {/* Bruno's current activity */}
+      {/* Pet current activity */}
       <section
         style={{
           ...panelStyle,
@@ -534,13 +537,12 @@ function WalkDashboard({ controller }) {
               textTransform: "capitalize",
             }}
           >
-            Bruno is {walkActivity || "idle"}
+            {petName} is {walkActivity || "idle"}
           </strong>
         </div>
 
         <p style={{ lineHeight: "1.6" }}>
-          {walkMessage ||
-            "Bruno is enjoying her outdoor adventure!"}
+          {displayMessage(walkMessage || "Bruno is enjoying her outdoor adventure!")}
         </p>
       </section>
     </div>

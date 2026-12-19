@@ -1325,6 +1325,8 @@ async function handlePetInteraction(bodyPart) {
           {/* Interactive 3D pet */}
 
           <Bruno
+            petName={petName}
+            petGender={petGender}
             key={`pet-${environment}`}
             environment={environment}
             onPettingChange={setIsPetting}

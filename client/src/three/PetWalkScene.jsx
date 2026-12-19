@@ -111,6 +111,8 @@ function FollowCamera({
 // ==========================================
 
 function WalkingWorld({
+  petName,
+  petGender,
   controller,
   onPottyRequest,
 }) {
@@ -222,6 +224,8 @@ function WalkingWorld({
       {/* Neighborhood environment */}
 
       <PetNeighborhood
+        petName={petName}
+        petGender={petGender}
         onMoveTo={controller.moveTo}
         onLocationSelect={
           handleLocationSelect
@@ -235,6 +239,8 @@ function WalkingWorld({
       {/* Bruno */}
 
       <Bruno
+        petName={petName}
+        petGender={petGender}
         environment="neighborhood"
         walkController={controller}
       />
@@ -302,6 +308,7 @@ function WalkingWorld({
 // ==========================================
 
 function WalkSummary({
+  petName,
   summary,
   onReturn,
 }) {
@@ -405,7 +412,7 @@ function WalkSummary({
           marginBottom: "25px",
         }}
       >
-        Bruno enjoyed spending time
+        {petName} enjoyed spending time
         outdoors with you.
       </p>
 
@@ -502,7 +509,7 @@ function WalkSummary({
 // MAIN WALKING SCENE
 // ==========================================
 
-function PetWalkScene({ onReturn }) {
+function PetWalkScene({ onReturn, petName = "Bruno", petGender = "female" }) {
   const controller = usePetWalk();
 
   const initialized = useRef(false);
@@ -544,6 +551,7 @@ function PetWalkScene({ onReturn }) {
   ) {
     return (
       <WalkSummary
+        petName={petName}
         summary={
           controller.walkSummary
         }
@@ -579,7 +587,7 @@ function PetWalkScene({ onReturn }) {
             marginBottom: "8px",
           }}
         >
-          🌳 Bruno's Neighborhood
+          🌳 {petName}'s Neighborhood
           Adventure
         </h2>
 
@@ -588,7 +596,7 @@ function PetWalkScene({ onReturn }) {
             lineHeight: "1.6",
           }}
         >
-          Take Bruno for a walk,
+          Take {petName} for a walk,
           explore new places,
           visit the dog park and
           enjoy time together.
@@ -607,7 +615,7 @@ function PetWalkScene({ onReturn }) {
         }}
       >
         <strong>
-          🐾 Bruno's Activity
+          🐾 {petName}'s Activity
         </strong>
 
         <p
@@ -616,7 +624,7 @@ function PetWalkScene({ onReturn }) {
             lineHeight: "1.6",
           }}
         >
-          {controller.walkMessage}
+          {(controller.walkMessage || "").replace(/\bBruno\b/g, () => petName)}
         </p>
 
         {busy && (
@@ -660,7 +668,7 @@ function PetWalkScene({ onReturn }) {
         >
           Neighborhood toilet
           activities are not connected
-          yet. Bruno can currently
+          yet. {petName} can currently
           use the backyard potty area.
         </p>
 
@@ -703,6 +711,8 @@ function PetWalkScene({ onReturn }) {
           }}
         >
           <WalkingWorld
+            petName={petName}
+            petGender={petGender}
             controller={controller}
             onPottyRequest={
               handlePottyRequest
@@ -736,6 +746,8 @@ function PetWalkScene({ onReturn }) {
       {/* Walking dashboard */}
 
       <WalkDashboard
+        petName={petName}
+        petGender={petGender}
         controller={controller}
       />
 

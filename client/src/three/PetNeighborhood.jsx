@@ -605,7 +605,7 @@ function OutdoorPottyArea() {
 // DOG PARK
 // ==========================================
 
-function DogPark() {
+function DogPark({ petName }) {
   return (
     <group position={[10, 0, -12]}>
       <Box
@@ -646,7 +646,7 @@ function DogPark() {
 
       <LocationSign
         position={[-3.3, 0, 8.2]}
-        text="🐾 Bruno's Dog Park"
+        text={`🐾 ${petName}'s Dog Park`}
       />
 
       <Tree
@@ -715,6 +715,7 @@ function DogPark() {
 // ==========================================
 
 function PetNeighborhood({
+  petName = "Bruno",
   onMoveTo,
   onLocationSelect,
   onReturnHome,
@@ -942,7 +943,7 @@ function PetNeighborhood({
 
       <InteractiveLocation
         position={[-7, 0, 10]}
-        label="Let Bruno Sniff the Tree"
+        label={`Let ${petName} Sniff the Tree`}
         icon="🌳"
         disabled={disabled}
         onSelect={() =>
@@ -956,7 +957,7 @@ function PetNeighborhood({
 
       <InteractiveLocation
         position={[-8, 0, -5]}
-        label="Let Bruno Smell the Flowers"
+        label={`Let ${petName} Smell the Flowers`}
         icon="🌷"
         disabled={disabled}
         onSelect={() =>
@@ -995,7 +996,7 @@ function PetNeighborhood({
 
       {/* Dog park */}
 
-      <DogPark />
+      <DogPark petName={petName} />
 
       {/* Interactive park ground */}
 
@@ -1036,7 +1037,7 @@ function PetNeighborhood({
 
       <InteractiveLocation
         position={[12, 0, -10]}
-        label="Give Bruno Water"
+        label={`Give ${petName} Water`}
         icon="💧"
         disabled={disabled}
         onSelect={() =>
@@ -1050,7 +1051,7 @@ function PetNeighborhood({
 
       <InteractiveLocation
         position={[14, 0, -16]}
-        label="Bruno's Toilet Break"
+        label={`${petName}'s Toilet Break`}
         icon="🌿"
         disabled={disabled}
         onSelect={() =>
@@ -1118,7 +1119,7 @@ function PetNeighborhood({
 
         <LocationSign
           position={[1.8, 0, 0]}
-          text="🏡 Bruno's Home"
+          text={`🏡 ${petName}'s Home`}
           color="#A67C52"
         />
       </InteractiveLocation>
