@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict Mw5ZfkI7zr0JFNJEDwJ5QGBXIS7dhKJAYwXIEhGMZFIT9LL25j5UhD5m3ii4rbc
+\restrict XKx8gn8vpKDTl3WCpg1C48yVFqt0NRFc9aogxI2hyGSdnt4B2MPABvexHdtquXG
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -84,6 +84,18 @@ COPY public.pet_commands (command_id, species_id, command_name, description, dif
 
 
 --
+-- Data for Name: shop_items; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.shop_items (shop_item_id, item_name, item_type, quantity, coin_price, description, is_available) FROM stdin;
+1	Puppy Food	food	10	30	Nutritious food for your virtual pet.	t
+2	Training Treats	treat	10	25	Reward your pet during AI training.	t
+3	Pet Shampoo	grooming	3	20	Keep your pet clean and healthy.	t
+4	Cleaning Wipes	grooming	10	15	Essential supplies for pet hygiene.	t
+\.
+
+
+--
 -- Name: achievements_achievement_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -112,8 +124,15 @@ SELECT pg_catalog.setval('public.pet_species_species_id_seq', 6, true);
 
 
 --
+-- Name: shop_items_shop_item_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.shop_items_shop_item_id_seq', 4, true);
+
+
+--
 -- PostgreSQL database dump complete
 --
 
-\unrestrict Mw5ZfkI7zr0JFNJEDwJ5QGBXIS7dhKJAYwXIEhGMZFIT9LL25j5UhD5m3ii4rbc
+\unrestrict XKx8gn8vpKDTl3WCpg1C48yVFqt0NRFc9aogxI2hyGSdnt4B2MPABvexHdtquXG
 

@@ -50,3 +50,6 @@ Thumbs.db
 
 # Private user recordings
 recordings/
+
+# Downloaded AI models
+/ai_engine/models/

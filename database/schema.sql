@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict EpeLnNVAXchsIGQUcfDw3DsjZbivawn6ltxTH8yySJ4FCnF1boKh0WIPo5OnDRd
+\restrict inx0TKPy7sGFf6WM5uGRnwyGMVoXCWbtQfRit7EOaJILff1U5ewwL09h779hfvc
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -335,6 +335,44 @@ ALTER SEQUENCE public.pet_breeds_breed_id_seq OWNED BY public.pet_breeds.breed_i
 
 
 --
+-- Name: pet_care_schedules; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.pet_care_schedules (
+    schedule_id bigint NOT NULL,
+    pet_id integer NOT NULL,
+    care_type character varying(30) NOT NULL,
+    care_name character varying(100) NOT NULL,
+    due_at timestamp with time zone NOT NULL,
+    completed_at timestamp with time zone,
+    status character varying(20) DEFAULT 'pending'::character varying,
+    reminder_enabled boolean DEFAULT true,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pet_care_schedules_care_type_check CHECK (((care_type)::text = ANY ((ARRAY['vaccination'::character varying, 'deworming'::character varying, 'health_check'::character varying, 'brushing'::character varying, 'bathing'::character varying, 'teeth_cleaning'::character varying, 'nail_trimming'::character varying])::text[]))),
+    CONSTRAINT pet_care_schedules_status_check CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'completed'::character varying, 'cancelled'::character varying])::text[])))
+);
+
+
+--
+-- Name: pet_care_schedules_schedule_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.pet_care_schedules_schedule_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: pet_care_schedules_schedule_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.pet_care_schedules_schedule_id_seq OWNED BY public.pet_care_schedules.schedule_id;
+
+
+--
 -- Name: pet_commands; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -371,6 +409,48 @@ CREATE SEQUENCE public.pet_commands_command_id_seq
 --
 
 ALTER SEQUENCE public.pet_commands_command_id_seq OWNED BY public.pet_commands.command_id;
+
+
+--
+-- Name: pet_health_records; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.pet_health_records (
+    record_id bigint NOT NULL,
+    pet_id integer NOT NULL,
+    care_type character varying(30) NOT NULL,
+    care_name character varying(100) NOT NULL,
+    description text,
+    health_before integer,
+    health_after integer,
+    experience_earned integer DEFAULT 0,
+    performed_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    next_due_at timestamp with time zone,
+    notes text,
+    CONSTRAINT pet_health_records_care_type_check CHECK (((care_type)::text = ANY ((ARRAY['vaccination'::character varying, 'deworming'::character varying, 'health_check'::character varying, 'brushing'::character varying, 'bathing'::character varying, 'teeth_cleaning'::character varying, 'nail_trimming'::character varying])::text[]))),
+    CONSTRAINT pet_health_records_experience_earned_check CHECK ((experience_earned >= 0)),
+    CONSTRAINT pet_health_records_health_after_check CHECK (((health_after >= 0) AND (health_after <= 100))),
+    CONSTRAINT pet_health_records_health_before_check CHECK (((health_before >= 0) AND (health_before <= 100)))
+);
+
+
+--
+-- Name: pet_health_records_record_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.pet_health_records_record_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: pet_health_records_record_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.pet_health_records_record_id_seq OWNED BY public.pet_health_records.record_id;
 
 
 --
@@ -595,6 +675,44 @@ ALTER SEQUENCE public.pets_pet_id_seq OWNED BY public.pets.pet_id;
 
 
 --
+-- Name: shop_items; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.shop_items (
+    shop_item_id integer NOT NULL,
+    item_name character varying(100) NOT NULL,
+    item_type character varying(30) NOT NULL,
+    quantity integer NOT NULL,
+    coin_price integer NOT NULL,
+    description text,
+    is_available boolean DEFAULT true NOT NULL,
+    CONSTRAINT shop_items_coin_price_check CHECK ((coin_price > 0)),
+    CONSTRAINT shop_items_item_type_check CHECK (((item_type)::text = ANY ((ARRAY['food'::character varying, 'treat'::character varying, 'toy'::character varying, 'grooming'::character varying, 'accessory'::character varying, 'medicine'::character varying])::text[]))),
+    CONSTRAINT shop_items_quantity_check CHECK ((quantity > 0))
+);
+
+
+--
+-- Name: shop_items_shop_item_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.shop_items_shop_item_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: shop_items_shop_item_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.shop_items_shop_item_id_seq OWNED BY public.shop_items.shop_item_id;
+
+
+--
 -- Name: training_attempts; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -691,7 +809,9 @@ CREATE TABLE public.users (
     account_status character varying(20) DEFAULT 'active'::character varying NOT NULL,
     created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    CONSTRAINT users_account_status_check CHECK (((account_status)::text = ANY ((ARRAY['active'::character varying, 'inactive'::character varying])::text[])))
+    coin_balance integer DEFAULT 100 NOT NULL,
+    CONSTRAINT users_account_status_check CHECK (((account_status)::text = ANY ((ARRAY['active'::character varying, 'inactive'::character varying])::text[]))),
+    CONSTRAINT users_coin_balance_check CHECK ((coin_balance >= 0))
 );
 
 
@@ -772,10 +892,24 @@ ALTER TABLE ONLY public.pet_breeds ALTER COLUMN breed_id SET DEFAULT nextval('pu
 
 
 --
+-- Name: pet_care_schedules schedule_id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_care_schedules ALTER COLUMN schedule_id SET DEFAULT nextval('public.pet_care_schedules_schedule_id_seq'::regclass);
+
+
+--
 -- Name: pet_commands command_id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.pet_commands ALTER COLUMN command_id SET DEFAULT nextval('public.pet_commands_command_id_seq'::regclass);
+
+
+--
+-- Name: pet_health_records record_id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_health_records ALTER COLUMN record_id SET DEFAULT nextval('public.pet_health_records_record_id_seq'::regclass);
 
 
 --
@@ -811,6 +945,13 @@ ALTER TABLE ONLY public.pet_stats ALTER COLUMN stat_id SET DEFAULT nextval('publ
 --
 
 ALTER TABLE ONLY public.pets ALTER COLUMN pet_id SET DEFAULT nextval('public.pets_pet_id_seq'::regclass);
+
+
+--
+-- Name: shop_items shop_item_id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_items ALTER COLUMN shop_item_id SET DEFAULT nextval('public.shop_items_shop_item_id_seq'::regclass);
 
 
 --
@@ -947,6 +1088,14 @@ ALTER TABLE ONLY public.pet_breeds
 
 
 --
+-- Name: pet_care_schedules pet_care_schedules_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_care_schedules
+    ADD CONSTRAINT pet_care_schedules_pkey PRIMARY KEY (schedule_id);
+
+
+--
 -- Name: pet_commands pet_commands_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -960,6 +1109,14 @@ ALTER TABLE ONLY public.pet_commands
 
 ALTER TABLE ONLY public.pet_commands
     ADD CONSTRAINT pet_commands_species_id_command_name_key UNIQUE (species_id, command_name);
+
+
+--
+-- Name: pet_health_records pet_health_records_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_health_records
+    ADD CONSTRAINT pet_health_records_pkey PRIMARY KEY (record_id);
 
 
 --
@@ -1027,6 +1184,22 @@ ALTER TABLE ONLY public.pets
 
 
 --
+-- Name: shop_items shop_items_item_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_items
+    ADD CONSTRAINT shop_items_item_name_key UNIQUE (item_name);
+
+
+--
+-- Name: shop_items shop_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_items
+    ADD CONSTRAINT shop_items_pkey PRIMARY KEY (shop_item_id);
+
+
+--
 -- Name: training_attempts training_attempts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1071,6 +1244,20 @@ ALTER TABLE ONLY public.users
 --
 
 CREATE INDEX idx_care_activities_pet_time ON public.care_activities USING btree (pet_id, performed_at DESC);
+
+
+--
+-- Name: idx_care_schedules_pet; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_care_schedules_pet ON public.pet_care_schedules USING btree (pet_id, status, due_at);
+
+
+--
+-- Name: idx_health_records_pet; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_health_records_pet ON public.pet_health_records USING btree (pet_id, performed_at DESC);
 
 
 --
@@ -1189,11 +1376,27 @@ ALTER TABLE ONLY public.pet_breeds
 
 
 --
+-- Name: pet_care_schedules pet_care_schedules_pet_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_care_schedules
+    ADD CONSTRAINT pet_care_schedules_pet_id_fkey FOREIGN KEY (pet_id) REFERENCES public.pets(pet_id) ON DELETE CASCADE;
+
+
+--
 -- Name: pet_commands pet_commands_species_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.pet_commands
     ADD CONSTRAINT pet_commands_species_id_fkey FOREIGN KEY (species_id) REFERENCES public.pet_species(species_id);
+
+
+--
+-- Name: pet_health_records pet_health_records_pet_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pet_health_records
+    ADD CONSTRAINT pet_health_records_pet_id_fkey FOREIGN KEY (pet_id) REFERENCES public.pets(pet_id) ON DELETE CASCADE;
 
 
 --
@@ -1264,5 +1467,5 @@ ALTER TABLE ONLY public.training_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict EpeLnNVAXchsIGQUcfDw3DsjZbivawn6ltxTH8yySJ4FCnF1boKh0WIPo5OnDRd
+\unrestrict inx0TKPy7sGFf6WM5uGRnwyGMVoXCWbtQfRit7EOaJILff1U5ewwL09h779hfvc
 
