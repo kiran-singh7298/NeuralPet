@@ -243,6 +243,7 @@ function OutdoorDoor({ onGoOutside, disabled }) {
 }
 
 function PetRoom({
+  petName = "Bruno",
   onCareAction,
   onGoOutside,
   disabled = false,
@@ -445,7 +446,7 @@ function PetRoom({
       <InteractiveObject
         position={[3, 0, -2.8]}
         activity="sleep"
-        label="💤 Let Bruno Sleep"
+        label={`💤 Let ${petName} Sleep`}
         onCareAction={onCareAction}
         disabled={disabled}
       >
@@ -486,7 +487,7 @@ function PetRoom({
           color: "#E4A15D",
           food: true,
           activity: "feed",
-          label: "🍖 Feed Bruno",
+          label: `🍖 Feed ${petName}`,
         },
         {
           x: -2,
@@ -563,7 +564,7 @@ function PetRoom({
       <InteractiveObject
         position={[2.8, 0, 1.5]}
         activity="play"
-        label="🎾 Play with Bruno"
+        label={`🎾 Play with ${petName}`}
         onCareAction={onCareAction}
         disabled={disabled}
       >

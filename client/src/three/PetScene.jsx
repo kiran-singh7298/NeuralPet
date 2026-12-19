@@ -939,6 +939,44 @@ async function handlePetInteraction(bodyPart) {
         </button>
       </div>
 
+      {/* Indoor grooming and hygiene */}
+      {!isOutdoor && (
+        <div style={panelStyle}>
+          <h3>🪮 Grooming &amp; Hygiene</h3>
+          <p style={{ color: "#827367", fontSize: "14px", marginTop: "8px" }}>
+            Keep {petName} fresh, clean and comfortable.
+          </p>
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "15px" }}>
+            {[
+              { activity: "groom", label: `🪮 Brush ${petName}`, color: "#9678B6", detail: "+15 cleanliness · 6 seconds" },
+              { activity: "bathe", label: `🛁 Bathe ${petName}`, color: "#5BA7D1", detail: "+35 cleanliness · 10 seconds" },
+            ].map((item) => (
+              <div key={item.activity}>
+                <button
+                  type="button"
+                  disabled={isTraining || isBusy || isPetting}
+                  onClick={() => handleCareAction(item.activity)}
+                  style={{
+                    ...buttonStyle,
+                    background: item.color,
+                    opacity: isTraining || isBusy || isPetting ? 0.5 : 1,
+                    cursor: isTraining || isBusy || isPetting ? "not-allowed" : "pointer",
+                  }}
+                >
+                  {item.label}
+                </button>
+                <p style={{ fontSize: "12px", color: "#827367", marginTop: "6px" }}>
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: "12px", color: "#827367", marginTop: "12px" }}>
+            Brushing requires a Hair Brush. Bathing uses one Pet Shampoo.
+          </p>
+        </div>
+      )}
+
       {/* Neighborhood walk button */}
 
       {isOutdoor && (
@@ -1316,6 +1354,7 @@ async function handlePetInteraction(bodyPart) {
             />
           ) : (
             <PetRoom
+              petName={petName}
               onCareAction={handleCareAction}
               onGoOutside={handleGoOutside}
               disabled={isTraining || isBusy}

@@ -526,6 +526,8 @@ function Bruno({
     const sleeping = animation === "sleeping";
     const playing = animation === "playing";
     const chewing = animation === "chewing";
+    const grooming = animation === "grooming";
+    const bathing = animation === "bathing";
 
     // Toilet animations
     const toiletSniffing =
@@ -735,7 +737,16 @@ function Bruno({
       wagSpeed = 9;
       wagAmount = 0.65;
     }
+    // Grooming and bathing tail movement
+if (grooming) {
+  wagSpeed = 8;
+  wagAmount = 0.65;
+}
 
+if (bathing) {
+  wagSpeed = 6;
+  wagAmount = 0.4;
+}
     // Focused tail movement while sniffing
     if (toiletSniffing) {
       wagSpeed = 3;
@@ -835,7 +846,19 @@ function Bruno({
       default:
         break;
     }
+    // Relaxed grooming animation
+if (grooming) {
+  headX = -0.08;
+  headY = Math.sin(t * 2) * 0.12;
+  headZ = Math.sin(t * 3) * 0.15;
+}
 
+// Gentle bathing animation
+if (bathing) {
+  headX = Math.sin(t * 3) * 0.08;
+  headY = Math.sin(t * 4) * 0.15;
+  headZ = Math.sin(t * 5) * 0.08;
+}
     // Eating and drinking animations
     if (eating || drinking) {
       headX =
@@ -1072,7 +1095,14 @@ function Bruno({
         1 - strength * 0.85
       );
     }
+    // Relaxed expression during grooming and bathing
+if (grooming) {
+  eyeScale = Math.min(eyeScale, 0.55);
+}
 
+if (bathing) {
+  eyeScale = Math.min(eyeScale, 0.75);
+}
     // Relaxed eyes while chewing
     if (chewing) {
       eyeScale = Math.min(eyeScale, 0.75);
