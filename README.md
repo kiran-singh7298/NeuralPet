@@ -528,12 +528,44 @@ The following areas were tested during development:
 
 ---
 
+
 ## Screenshots
 
-Application screenshots and demonstration media
-will be added in a future update.
+### Main Dashboard
+Monitor pet health, happiness, energy, bonding, and daily care activities.
 
----
+![NeuralPet Dashboard](screenshots/dashboard.png)
+
+### Pet Adoption
+Adopt and personalize your virtual pet.
+
+![Pet Adoption](screenshots/adoption.png)
+
+### Interactive 3D Indoor Room
+Interact with your pet through feeding, sleeping, playing, and grooming.
+
+![Indoor Room](screenshots/indoor-room.png)
+
+### Backyard Environment
+Explore the outdoor environment and manage your pet's daily needs.
+
+![Backyard](screenshots/backyard.png)
+
+### Neighborhood Walking
+Experience interactive walks with your virtual pet.
+
+![Neighborhood Walking](screenshots/walking.png)
+
+### AI-Powered Training
+Train your pet using reinforcement learning, voice commands, and reward-based feedback.
+
+![AI Training](screenshots/training.png)
+
+### Pet Shop
+Purchase food, treats, and grooming supplies using earned virtual coins.
+
+![Pet Shop](screenshots/shop.png)
+
 
 ## Future Enhancements
 
