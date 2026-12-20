@@ -229,6 +229,7 @@ def update_elapsed_stats(stats, pet):
             stats.cleanliness - hours
         )
 
+                # Health deterioration
         if stats.hunger >= 90 or stats.thirst >= 90:
 
             stats.health = clamp(
@@ -237,6 +238,18 @@ def update_elapsed_stats(stats, pet):
 
             stats.stress = clamp(
                 stats.stress + hours * 2
+            )
+
+        # Natural health recovery
+        elif (
+            stats.hunger <= 30
+            and stats.thirst <= 30
+            and stats.energy >= 60
+            and stats.cleanliness >= 70
+        ):
+
+            stats.health = clamp(
+                stats.health + hours * 2
             )
 
     stats.last_calculated_at = now
