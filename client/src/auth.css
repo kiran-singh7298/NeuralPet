@@ -2608,3 +2608,14 @@
     transition: none;
   }
 }
+/* Keep AI training beside the pet environment */
+@media (min-width: 901px) {
+  .pet-training-column {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+}
