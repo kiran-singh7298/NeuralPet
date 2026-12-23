@@ -25,6 +25,23 @@ Its broader vision is to help children and adults understand
 responsible pet ownership through interactive learning.
 
 ---
+## 🌐 Live Demo
+
+**Try NeuralPet:** [Launch Live Application](https://neuralpet-frontend.onrender.com)
+
+NeuralPet is deployed using Render and Supabase.
+
+- **Frontend:** React, Vite and Three.js — Render
+- **Backend:** Python and FastAPI — Render
+- **Database:** PostgreSQL — Supabase
+- **Deployment:** Automatic deployment through GitHub
+
+### Important Notes
+
+- The backend may take approximately 50–60 seconds to wake up after inactivity.
+- AI-powered manual training is available in the live version.
+- Voice recognition is currently available in the local version only.
+- Create a free account to adopt, care for and train your virtual pet.
 
 ## Key Features
 
