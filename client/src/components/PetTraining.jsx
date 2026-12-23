@@ -763,7 +763,14 @@ function PetTraining({
 
             {/* Voice Recognition */}
 
-            <div className="voice-command-panel">
+            <div
+              className="voice-command-panel"
+              style={{
+                display: import.meta.env.VITE_VOICE_ENABLED === "false"
+                 ? "none"
+                 : undefined
+              }}
+            >
 
               <button
                 type="button"

@@ -19,6 +19,7 @@ class Settings:
     DB_NAME = os.getenv("DB_NAME", "neuralpet_db")
     DB_USER = os.getenv("DB_USER", "postgres")
     DB_PASSWORD = os.getenv("DB_PASSWORD")
+    DB_SSLMODE = os.getenv("DB_SSLMODE", "prefer")
 
     # Server settings
     SERVER_HOST = os.getenv("SERVER_HOST", "127.0.0.1")

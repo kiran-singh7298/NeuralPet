@@ -13,7 +13,6 @@ from server.routes.pet_health import router as healthcare_router
 from server.routes.inventory import router as inventory_router
 from server.routes.care import router as care_router
 from server.routes.training import router as training_router
-from server.routes.voice import router as voice_router
 from server.routes.shop import router as shop_router
 
 
@@ -54,7 +53,9 @@ app.include_router(healthcare_router)
 app.include_router(inventory_router)
 app.include_router(care_router)
 app.include_router(training_router)
-app.include_router(voice_router)
+if settings.APP_ENV == "development":
+    from server.routes.voice import router as voice_router
+    app.include_router(voice_router)
 app.include_router(shop_router)
 
 
